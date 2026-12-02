@@ -3,7 +3,7 @@ import express, { Request, Response, NextFunction } from "express";
 import { createProxyMiddleware } from "http-proxy-middleware";
 import cors from "cors";
 import logger from "./config/logger.js";
-import { pinNote } from "./services/storacha.services.js";
+import { pinNote } from "./services/pinata.services.js";
 
 dotenv.config();
 
@@ -42,16 +42,6 @@ app.post("/pin", async (req: Request, res: Response) => {
   }
   res.json({ cid });
 });
-
-app.use(
-  "/ipfs",
-  createProxyMiddleware({
-    logger: logger,
-    target: "https://w3s.link",
-    changeOrigin: true,
-    pathRewrite: { "^/ipfs": "/ipfs" },
-  }),
-);
 
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => logger.info(`Server running on port ${PORT}`));
